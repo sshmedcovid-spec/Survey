@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>แบบประเมินความพึงพอใจ Telemedicine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
-<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   :root{
     --primary:#1E88E5; --primary-dark:#0D47A1; --primary-soft:#E3F2FD;
@@ -14,7 +13,7 @@
     --danger:#C62828; --success:#2E7D32; --star:#F5A623;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.55}
+  body{margin:0;font-family:'Sarabun','Leelawadee UI','Tahoma',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.55}
   .wrap{max-width:520px;margin:0 auto;padding:16px 14px calc(28px + env(safe-area-inset-bottom))}
   .hero{background:var(--primary-soft);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
   .hero small{color:var(--primary);font-weight:600;font-size:12px;letter-spacing:.2px}
@@ -55,6 +54,8 @@
   .spinner{width:36px;height:36px;border:3px solid var(--primary-soft);border-top-color:var(--primary);border-radius:50%;margin:0 auto;animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .hidden{display:none!important}
+  #dbg{font-family:monospace;font-size:12px;color:var(--danger);white-space:pre-wrap;word-break:break-all;margin-top:12px;text-align:left}
+  .ver{text-align:center;font-size:11px;color:#9CA3AF;margin-top:16px}
   /* คะแนนต่ำ: ย้ายคำถาม "ควรปรับปรุง" ขึ้นมาต่อจากหน้ายิ้ม */
   .form.low #qImprove{order:1}
   #qOverall{order:0} #qConnection{order:2} #qDoctor{order:3} #qDelivery{order:4} #qImprove{order:5}
@@ -67,9 +68,10 @@
   <div id="scLoading" class="center"><div class="spinner"></div><p style="margin-top:14px">กำลังโหลด…</p></div>
 
   <div id="scError" class="center hidden">
-    <div class="icon"⚠️</div>
+    <div class="icon">⚠️</div>
     <h2 id="errTitle">ไม่สามารถเปิดแบบประเมินได้</h2>
     <p id="errMsg">กรุณาลองใหม่อีกครั้ง</p>
+    <div id="dbg"></div>
     <button class="btn btn-ghost" onclick="closeApp()">ปิดหน้านี้</button>
   </div>
 
@@ -133,12 +135,23 @@
       </div>
     </div>
   </div>
+  <div class="ver">v1.1</div>
 </div>
 
 <script>
+/* แสดง error บนหน้าจอ (ช่วยหาสาเหตุเวลาเปิดไม่ขึ้น) */
+window.onerror = function (msg, src, line) {
+  try {
+    ['scLoading', 'scDone', 'scForm'].forEach(function (s) { document.getElementById(s).classList.add('hidden'); });
+    document.getElementById('scError').classList.remove('hidden');
+    document.getElementById('dbg').textContent = msg + ' (line ' + line + ')';
+  } catch (e) {}
+};
+</script>
+<script>
 /* ===== ตั้งค่า ===== */
 const LIFF_ID = '2009663148-NtWaOpXO';
-const API_URL = 'https://script.google.com/macros/s/AKfycbxQ9K5sX2yGevC61hevzRPeJ0Zz3ohgmhqgs-Y-xmj_bRLYuAwxR_Qvy_t915k7ozLo/exec';
+const API_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
 
 /* ===== ข้อมูลตัวเลือก (ต้องตรงกับ Survey.gs) ===== */
 const FACES = [
@@ -165,6 +178,20 @@ const state = {
   improve: new Set(), revisit: '', liffUserId: ''
 };
 
+/* ===== โหลด LIFF SDK เฉพาะตอนใช้งานจริง ===== */
+function loadLiffSdk() {
+  return new Promise(function (resolve, reject) {
+    if (window.liff) return resolve();
+    const sc = document.createElement('script');
+    sc.src = 'https://static.line-scdn.net/liff/edge/2/sdk.js';
+    sc.charset = 'utf-8';
+    const timer = setTimeout(function () { reject(new Error('LIFF SDK timeout')); }, 15000);
+    sc.onload = function () { clearTimeout(timer); resolve(); };
+    sc.onerror = function () { clearTimeout(timer); reject(new Error('LIFF SDK load failed')); };
+    document.head.appendChild(sc);
+  });
+}
+
 /* ===== API ===== */
 async function api(action, data) {
   if (DEMO) { await new Promise(r => setTimeout(r, 300)); return { ok: true }; }
@@ -181,8 +208,9 @@ function show(id) {
   ['scLoading', 'scError', 'scDone', 'scForm'].forEach(s => document.getElementById(s).classList.toggle('hidden', s !== id));
   window.scrollTo(0, 0);
 }
-function showError(code) {
+function showError(code, detail) {
   const t = ERR_TEXT[code] || ['ไม่สามารถเปิดแบบประเมินได้', 'กรุณาลองใหม่อีกครั้ง'];
+  document.getElementById('dbg').textContent = detail ? String(detail) : '';
   document.getElementById('errTitle').textContent = t[0];
   document.getElementById('errMsg').textContent = t[1];
   show('scError');
@@ -336,6 +364,7 @@ async function main() {
       return;
     }
 
+    await loadLiffSdk();
     await liff.init({ liffId: LIFF_ID });
     if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
 
@@ -347,7 +376,7 @@ async function main() {
     try { const prof = await liff.getProfile(); state.liffUserId = prof.userId || ''; } catch (e) {}
 
     const info = await api('info', { token: state.token });
-    if (!info.ok) return showError(info.error);
+    if (!info.ok) return showError(info.error, info.error);
     if (info.completed) return showDone(true);
 
     renderForm(info);
@@ -355,7 +384,7 @@ async function main() {
     else if (info.overall) setOverall(parseInt(info.overall, 10), false);
   } catch (e) {
     console.error(e);
-    showError('network');
+    showError('network', (e && e.message) || e);
   }
 }
 main();
