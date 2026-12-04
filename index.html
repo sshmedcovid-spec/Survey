@@ -141,7 +141,7 @@
       </div>
     </div>
   </div>
-  <div class="ver">v1.3</div>
+  <div class="ver">v1.4</div>
 </div>
 
 <script>
@@ -406,7 +406,9 @@ async function submit() {
     if (r.ok) return showDone(false);
     if (r.error === 'already_completed') return showDone(true);
     if (r.error === 'expired' || r.error === 'not_found') return showError(r.error);
-    errS.textContent = r.error === 'incomplete' ? 'กรุณาตอบให้ครบทุกข้อ' : 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
+    errS.textContent = r.error === 'incomplete'
+      ? 'ระบบยังไม่ได้รับคำตอบข้อ: ' + ((r.missing || []).join(', ') || 'บางข้อ') + ' — กรุณาตรวจสอบแล้วกดส่งอีกครั้ง'
+      : 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
   } catch (e) {
     errS.textContent = 'เชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่';
   }
