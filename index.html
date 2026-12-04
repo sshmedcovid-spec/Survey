@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>แบบประเมินความพึงพอใจ บริการพบหมอออนไลน์ (Telemedicine)</title>
+<title>แบบประเมินความพึงพอใจ / Satisfaction Survey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -67,81 +67,81 @@
 <body>
 <div class="wrap">
 
-  <div id="scLoading" class="center"><div class="spinner"></div><p style="margin-top:14px">กำลังโหลด…</p></div>
+  <div id="scLoading" class="center"><div class="spinner"></div><p style="margin-top:14px" data-i18n="loading">กำลังโหลด…</p></div>
 
   <div id="scError" class="center hidden">
     <div class="icon">⚠️</div>
-    <h2 id="errTitle">ไม่สามารถเปิดแบบประเมินได้</h2>
-    <p id="errMsg">กรุณาลองใหม่อีกครั้ง</p>
-    <button class="btn btn-primary" onclick="location.reload()">ลองใหม่</button>
-    <button class="btn btn-ghost" onclick="closeApp()">ปิดหน้านี้</button>
+    <h2 id="errTitle"></h2>
+    <p id="errMsg"></p>
+    <button class="btn btn-primary" onclick="location.reload()" data-i18n="retry">ลองใหม่</button>
+    <button class="btn btn-ghost" onclick="closeApp()" data-i18n="close">ปิดหน้านี้</button>
     <div id="dbg"></div>
   </div>
 
   <div id="scDone" class="center hidden">
     <div class="icon">💙</div>
-    <h2 id="doneTitle">ขอบคุณสำหรับการประเมินค่ะ</h2>
-    <p id="doneMsg">ความคิดเห็นของคุณช่วยให้เราพัฒนาบริการพบหมอออนไลน์ (Telemedicine) ให้ดียิ่งขึ้น</p>
-    <button class="btn btn-primary" onclick="closeApp()">ปิดหน้านี้</button>
+    <h2 id="doneTitle"></h2>
+    <p id="doneMsg"></p>
+    <button class="btn btn-primary" onclick="closeApp()" data-i18n="close">ปิดหน้านี้</button>
   </div>
 
   <div id="scForm" class="hidden">
     <div class="hero">
-      <small>โรงพยาบาลสมิติเวชศรีราชา</small>
-      <h1 id="heroTitle">แบบประเมินความพึงพอใจ</h1>
+      <small data-i18n="hospital">โรงพยาบาลสมิติเวชศรีราชา</small>
+      <h1 id="heroTitle"></h1>
       <p id="heroSub"></p>
     </div>
 
     <div class="form" id="form">
       <div class="card" id="qOverall" data-q>
-        <p class="q"><span class="no"></span>ความพึงพอใจโดยรวมต่อบริการครั้งนี้ <span class="req">*</span></p>
+        <p class="q"><span class="no"></span><span data-i18n="qOverall"></span> <span class="req">*</span></p>
         <div class="faces" id="faces"></div>
         <div class="saved" id="savedNote"></div>
       </div>
 
       <div class="card" id="qConnection" data-q>
-        <p class="q"><span class="no"></span>การเชื่อมต่อภาพและเสียงระหว่างพบแพทย์ <span class="req">*</span></p>
+        <p class="q"><span class="no"></span><span data-i18n="qConnection"></span> <span class="req">*</span></p>
         <div class="stars" data-key="connection"></div>
       </div>
 
       <div class="card" id="qDoctor" data-q>
-        <p class="q"><span class="no"></span>แพทย์อธิบายอาการและการรักษาเข้าใจง่าย <span class="req">*</span></p>
+        <p class="q"><span class="no"></span><span data-i18n="qDoctor"></span> <span class="req">*</span></p>
         <div class="stars" data-key="doctorExplain"></div>
       </div>
 
       <div class="card" id="qAdmin" data-q>
-        <p class="q"><span class="no"></span>การบริการของเจ้าหน้าที่ (การนัดหมาย การประสานงาน และการตอบคำถาม) <span class="req">*</span></p>
+        <p class="q"><span class="no"></span><span data-i18n="qAdmin"></span> <span class="req">*</span></p>
         <div class="stars" data-key="adminService"></div>
       </div>
 
       <div class="card hidden" id="qDelivery" data-q>
-        <p class="q"><span class="no"></span>ความรวดเร็วและความเรียบร้อยของการจัดส่งยา <span class="req">*</span></p>
+        <p class="q"><span class="no"></span><span data-i18n="qDelivery"></span> <span class="req">*</span></p>
         <div class="stars" data-key="delivery"></div>
       </div>
 
       <div class="card" id="qImprove" data-q>
-        <p class="q"><span class="no"></span><span id="improveTitle">เรื่องที่ควรปรับปรุง</span> <span class="req">*</span> <span class="opt">(เลือกได้หลายข้อ)</span></p>
+        <p class="q"><span class="no"></span><span id="improveTitle"></span> <span class="req">*</span> <span class="opt" data-i18n="multi"></span></p>
         <div class="chips" id="chips"></div>
       </div>
 
       <div class="card" id="qRevisit" data-q>
-        <p class="q"><span class="no"></span>ครั้งหน้าจะใช้บริการพบหมอออนไลน์ (Telemedicine) อีกหรือไม่ <span class="req">*</span></p>
+        <p class="q"><span class="no"></span><span data-i18n="qRevisit"></span> <span class="req">*</span></p>
         <div class="pills" id="pills"></div>
       </div>
 
       <div class="card" id="qComment" data-q>
-        <p class="q"><span class="no"></span>ข้อเสนอแนะเพิ่มเติม <span class="opt">(ถ้ามี)</span></p>
-        <textarea id="comment" maxlength="1000" placeholder="บอกเราได้เลยค่ะ"></textarea>
+        <p class="q"><span class="no"></span><span data-i18n="qComment"></span> <span class="opt" data-i18n="ifAny"></span></p>
+        <textarea id="comment" maxlength="1000"></textarea>
         <div class="hint"><span id="cCount">0</span>/1000</div>
       </div>
 
       <div id="submitArea">
         <div class="err" id="errSubmit" style="text-align:center;margin-bottom:8px"></div>
-        <button class="btn btn-primary" id="btnSubmit">ส่งแบบประเมิน</button>
+        <button class="btn btn-primary" id="btnSubmit" data-i18n="submit">ส่งแบบประเมิน</button>
       </div>
     </div>
   </div>
-  <div class="ver">v1.4</div>
+  <div class="ver">v1.5</div>
 </div>
 
 <script>
@@ -150,6 +150,7 @@ window.onerror = function (msg, src, line) {
   try {
     ['scLoading', 'scDone', 'scForm'].forEach(function (s) { document.getElementById(s).classList.add('hidden'); });
     document.getElementById('scError').classList.remove('hidden');
+    document.getElementById('errTitle').textContent = 'Error';
     document.getElementById('dbg').textContent = msg + ' (line ' + line + ')';
   } catch (e) {}
 };
@@ -165,27 +166,108 @@ const LIFF_SDK_SOURCES = [
   'https://static.line-scdn.net/liff/edge/2/sdk.js'
 ];
 
-/* ===== ข้อมูลตัวเลือก (ต้องตรงกับ Survey.gs) ===== */
-const FACES = [
-  { s: 1, e: '😞', l: 'ไม่พอใจมาก' },
-  { s: 2, e: '🙁', l: 'ไม่พอใจ' },
-  { s: 3, e: '😐', l: 'เฉยๆ' },
-  { s: 4, e: '🙂', l: 'พอใจ' },
-  { s: 5, e: '😄', l: 'พอใจมาก' }
-];
-const STAR_TEXT = ['', 'ควรปรับปรุงมาก', 'ควรปรับปรุง', 'ปานกลาง', 'ดี', 'ดีมาก'];
+/* ===== ข้อความ 2 ภาษา =====
+   ค่าที่บันทึกลงชีตเป็นภาษาไทยเสมอ (value) — ภาษาอังกฤษใช้แสดงผลอย่างเดียว */
+const I18N = {
+  th: {
+    loading: 'กำลังโหลด…', retry: 'ลองใหม่', close: 'ปิดหน้านี้',
+    hospital: 'โรงพยาบาลสมิติเวชศรีราชา',
+    service: 'บริการพบหมอออนไลน์ (Telemedicine)',
+    serviceMed: 'บริการพบหมอออนไลน์ (Telemedicine) และการจัดส่งยา',
+    survey: 'แบบประเมินความพึงพอใจ', doctor: 'แพทย์: ', date: 'วันที่ ',
+    qOverall: 'ความพึงพอใจโดยรวมต่อบริการครั้งนี้',
+    qConnection: 'การเชื่อมต่อภาพและเสียงระหว่างพบแพทย์',
+    qDoctor: 'แพทย์อธิบายอาการและการรักษาเข้าใจง่าย',
+    qAdmin: 'การบริการของเจ้าหน้าที่ (การนัดหมาย การประสานงาน และการตอบคำถาม)',
+    qDelivery: 'ความรวดเร็วและความเรียบร้อยของการจัดส่งยา',
+    qImprove: 'เรื่องที่ควรปรับปรุง', qImproveLow: 'ขออภัยในความไม่สะดวก เราควรปรับปรุงเรื่องใด',
+    multi: '(เลือกได้หลายข้อ)',
+    qRevisit: 'ครั้งหน้าจะใช้บริการพบหมอออนไลน์ (Telemedicine) อีกหรือไม่',
+    qComment: 'ข้อเสนอแนะเพิ่มเติม', ifAny: '(ถ้ามี)', placeholder: 'บอกเราได้เลยค่ะ',
+    submit: 'ส่งแบบประเมิน', sending: 'กำลังส่ง…',
+    saving: 'กำลังบันทึก…', saved: '✓ บันทึกคะแนนแล้ว · กรุณาตอบข้ออื่นให้ครบแล้วกดส่ง', saveFail: 'บันทึกไม่สำเร็จ กรุณาแตะอีกครั้ง',
+    missing: n => 'กรุณาตอบให้ครบทุกข้อที่มีเครื่องหมาย * (ยังขาด ' + n + ' ข้อ)',
+    serverMissing: list => 'ระบบยังไม่ได้รับคำตอบข้อ: ' + list + ' — กรุณาตรวจสอบแล้วกดส่งอีกครั้ง',
+    sendFail: 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', netFail: 'เชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',
+    doneTitle: 'ขอบคุณสำหรับการประเมินค่ะ',
+    doneMsg: 'ความคิดเห็นของคุณช่วยให้เราพัฒนาบริการพบหมอออนไลน์ (Telemedicine) ให้ดียิ่งขึ้น',
+    alreadyTitle: 'คุณได้ส่งแบบประเมินนี้แล้ว', alreadyMsg: 'ขอบคุณที่สละเวลาให้ความคิดเห็นค่ะ',
+    err: {
+      not_found: ['ไม่พบแบบประเมินนี้', 'ลิงก์อาจไม่ถูกต้อง กรุณาเปิดจากข้อความใน LINE อีกครั้ง'],
+      expired: ['แบบประเมินหมดอายุแล้ว', 'ขอบคุณที่ใช้บริการพบหมอออนไลน์ (Telemedicine) ค่ะ'],
+      network: ['เชื่อมต่อไม่สำเร็จ', 'กรุณาตรวจสอบอินเทอร์เน็ตแล้วกด "ลองใหม่"'],
+      other: ['ไม่สามารถเปิดแบบประเมินได้', 'กรุณาลองใหม่อีกครั้ง']
+    },
+    faces: ['ไม่พอใจมาก', 'ไม่พอใจ', 'เฉยๆ', 'พอใจ', 'พอใจมาก'],
+    stars: ['', 'ควรปรับปรุงมาก', 'ควรปรับปรุง', 'ปานกลาง', 'ดี', 'ดีมาก'],
+    opt: {}
+  },
+  en: {
+    loading: 'Loading…', retry: 'Try again', close: 'Close',
+    hospital: 'Samitivej Sriracha Hospital',
+    service: 'Online Doctor Consultation (Telemedicine)',
+    serviceMed: 'Online Doctor Consultation (Telemedicine) & Medication Delivery',
+    survey: 'Satisfaction Survey', doctor: 'Doctor: ', date: 'Date ',
+    qOverall: 'Overall satisfaction with today\'s service',
+    qConnection: 'Video and audio quality during the consultation',
+    qDoctor: 'The doctor explained your condition and treatment clearly',
+    qAdmin: 'Service from our staff (appointments, coordination and answering questions)',
+    qDelivery: 'Speed and condition of the medication delivery',
+    qImprove: 'What should we improve?', qImproveLow: 'We\'re sorry for any inconvenience. What should we improve?',
+    multi: '(select all that apply)',
+    qRevisit: 'Would you use our Online Doctor Consultation (Telemedicine) again?',
+    qComment: 'Additional comments', ifAny: '(optional)', placeholder: 'Tell us anything',
+    submit: 'Submit', sending: 'Submitting…',
+    saving: 'Saving…', saved: '✓ Rating saved · please answer the remaining questions and submit', saveFail: 'Could not save. Please tap again.',
+    missing: n => 'Please answer all questions marked * (' + n + ' remaining)',
+    serverMissing: list => 'We did not receive an answer for: ' + list + ' — please check and submit again',
+    sendFail: 'Could not submit. Please try again.', netFail: 'Connection failed. Please check your internet and try again.',
+    doneTitle: 'Thank you for your feedback',
+    doneMsg: 'Your feedback helps us improve our Online Doctor Consultation (Telemedicine).',
+    alreadyTitle: 'You have already submitted this survey', alreadyMsg: 'Thank you for taking the time to share your feedback.',
+    err: {
+      not_found: ['Survey not found', 'The link may be invalid. Please open it again from the LINE message.'],
+      expired: ['This survey has expired', 'Thank you for using our Online Doctor Consultation (Telemedicine).'],
+      network: ['Connection failed', 'Please check your internet and tap "Try again".'],
+      other: ['Unable to open the survey', 'Please try again.']
+    },
+    faces: ['Very dissatisfied', 'Dissatisfied', 'Neutral', 'Satisfied', 'Very satisfied'],
+    stars: ['', 'Very poor', 'Poor', 'Fair', 'Good', 'Excellent'],
+    opt: {
+      'ไม่มี': 'None', 'เวลารอ': 'Waiting time', 'ระบบ/สัญญาณ': 'System / connection',
+      'การอธิบายของแพทย์': 'Doctor\'s explanation', 'การบริการของเจ้าหน้าที่': 'Staff service',
+      'การจัดส่งยา': 'Medication delivery', 'การชำระเงิน': 'Payment', 'การนัดหมาย': 'Appointments', 'อื่นๆ': 'Other',
+      'ใช้แน่นอน': 'Definitely', 'ไม่แน่ใจ': 'Not sure', 'ไม่ใช้': 'No'
+    }
+  }
+};
+// ชื่อข้อที่ server แจ้งว่าขาด (ภาษาไทย) → ภาษาอังกฤษ
+const MISSING_EN = {
+  'การเชื่อมต่อภาพและเสียง': 'video/audio quality', 'แพทย์อธิบาย': 'doctor\'s explanation',
+  'การบริการของเจ้าหน้าที่': 'staff service', 'การจัดส่งยา': 'medication delivery',
+  'เรื่องที่ควรปรับปรุง': 'what to improve', 'ใช้บริการอีกหรือไม่': 'use again'
+};
+
+/* ===== ตัวเลือก (ค่าภาษาไทย ต้องตรงกับ Survey.gs) ===== */
+const EMOJIS = ['😞', '🙁', '😐', '🙂', '😄'];
 const NONE_OPTION = 'ไม่มี';
 const IMPROVE_ALL = [NONE_OPTION, 'เวลารอ', 'ระบบ/สัญญาณ', 'การอธิบายของแพทย์', 'การบริการของเจ้าหน้าที่',
                      'การจัดส่งยา', 'การชำระเงิน', 'การนัดหมาย', 'อื่นๆ'];
 const REVISIT = ['ใช้แน่นอน', 'ไม่แน่ใจ', 'ไม่ใช้'];
-const ERR_TEXT = {
-  not_found: ['ไม่พบแบบประเมินนี้', 'ลิงก์อาจไม่ถูกต้อง กรุณาเปิดจากข้อความใน LINE อีกครั้ง'],
-  expired: ['แบบประเมินหมดอายุแล้ว', 'ขอบคุณที่ใช้บริการพบหมอออนไลน์ (Telemedicine) ค่ะ'],
-  network: ['เชื่อมต่อไม่สำเร็จ', 'กรุณาตรวจสอบอินเทอร์เน็ตแล้วกด "ลองใหม่"']
-};
 
 const params0 = new URLSearchParams(location.search);
 const DEMO = params0.get('demo') === '1';
+
+let LANG = 'th';
+let T = I18N.th;
+function setLang(l) {
+  LANG = l === 'en' ? 'en' : 'th';
+  T = I18N[LANG];
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = T[el.dataset.i18n]; });
+  document.getElementById('comment').placeholder = T.placeholder;
+}
+function optLabel(v) { return T.opt[v] || v; }
 
 const state = {
   token: '', type: 'NO_MED', overall: 0,
@@ -215,7 +297,7 @@ async function loadLiffSdk() {
       errs.push('no liff object: ' + src);
     } catch (e) { errs.push(e.message); }
   }
-  throw new Error('LIFF SDK โหลดไม่สำเร็จ\n' + errs.join('\n'));
+  throw new Error('LIFF SDK load failed\n' + errs.join('\n'));
 }
 
 /* ===== API ===== */
@@ -235,17 +317,15 @@ function show(id) {
   window.scrollTo(0, 0);
 }
 function showError(code, detail) {
-  const t = ERR_TEXT[code] || ['ไม่สามารถเปิดแบบประเมินได้', 'กรุณาลองใหม่อีกครั้ง'];
+  const t = T.err[code] || T.err.other;
   document.getElementById('errTitle').textContent = t[0];
   document.getElementById('errMsg').textContent = t[1];
   document.getElementById('dbg').textContent = detail ? String(detail) : '';
   show('scError');
 }
 function showDone(already) {
-  if (already) {
-    document.getElementById('doneTitle').textContent = 'คุณได้ส่งแบบประเมินนี้แล้ว';
-    document.getElementById('doneMsg').textContent = 'ขอบคุณที่สละเวลาให้ความคิดเห็นค่ะ';
-  }
+  document.getElementById('doneTitle').textContent = already ? T.alreadyTitle : T.doneTitle;
+  document.getElementById('doneMsg').textContent = already ? T.alreadyMsg : T.doneMsg;
   show('scDone');
 }
 function closeApp() {
@@ -258,12 +338,13 @@ function clearMissing(id) { document.getElementById(id).classList.remove('missin
 function renderForm(info) {
   state.type = info.type === 'MED' ? 'MED' : 'NO_MED';
   const isMed = state.type === 'MED';
-  document.getElementById('heroTitle').textContent = isMed ? 'บริการพบหมอออนไลน์ (Telemedicine) และการจัดส่งยา' : 'บริการพบหมอออนไลน์ (Telemedicine)';
+  document.getElementById('heroTitle').textContent = isMed ? T.serviceMed : T.service;
   const sub = [];
-  if (info.doctor) sub.push('แพทย์: ' + info.doctor);
-  if (info.serviceDate) sub.push('วันที่ ' + info.serviceDate);
-  document.getElementById('heroSub').textContent = sub.join(' · ') || 'แบบประเมินความพึงพอใจ';
+  if (info.doctor) sub.push(T.doctor + info.doctor);
+  if (info.serviceDate) sub.push(T.date + info.serviceDate);
+  document.getElementById('heroSub').textContent = sub.join(' · ') || T.survey;
   document.getElementById('qDelivery').classList.toggle('hidden', !isMed);
+  document.getElementById('improveTitle').textContent = T.qImprove;
 
   // ใส่เลขข้อตามลำดับข้อที่แสดง
   let n = 0;
@@ -274,12 +355,13 @@ function renderForm(info) {
 
   const faces = document.getElementById('faces');
   faces.innerHTML = '';
-  FACES.forEach(f => {
+  EMOJIS.forEach((e, i) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'face'; b.dataset.s = f.s;
-    b.setAttribute('aria-label', f.l);
-    b.innerHTML = '<span class="e">' + f.e + '</span><span class="l">' + f.l + '</span>';
-    b.onclick = () => setOverall(f.s, true);
+    b.type = 'button'; b.className = 'face'; b.dataset.s = i + 1;
+    b.setAttribute('aria-label', T.faces[i]);
+    b.innerHTML = '<span class="e">' + e + '</span><span class="l"></span>';
+    b.querySelector('.l').textContent = T.faces[i];
+    b.onclick = () => setOverall(i + 1, true);
     faces.appendChild(b);
   });
 
@@ -291,11 +373,11 @@ function renderForm(info) {
     for (let i = 1; i <= 5; i++) {
       const s = document.createElement('button');
       s.type = 'button'; s.className = 'star'; s.textContent = '★';
-      s.setAttribute('aria-label', i + ' ดาว');
+      s.setAttribute('aria-label', i + (LANG === 'en' ? ' star' : ' ดาว'));
       s.onclick = () => {
         state.ratings[key] = i;
         box.querySelectorAll('.star').forEach((c, idx) => c.classList.toggle('on', idx < i));
-        label.textContent = STAR_TEXT[i];
+        label.textContent = T.stars[i];
         clearMissing(box.closest('.card').id);
       };
       box.appendChild(s);
@@ -307,7 +389,8 @@ function renderForm(info) {
   chips.innerHTML = '';
   IMPROVE_ALL.filter(x => isMed || x !== 'การจัดส่งยา').forEach(x => {
     const c = document.createElement('button');
-    c.type = 'button'; c.className = 'chip' + (x === NONE_OPTION ? ' none' : ''); c.textContent = x;
+    c.type = 'button'; c.className = 'chip' + (x === NONE_OPTION ? ' none' : '');
+    c.dataset.v = x; c.textContent = optLabel(x);
     c.onclick = () => {
       if (state.improve.has(x)) state.improve.delete(x);
       else {
@@ -315,7 +398,7 @@ function renderForm(info) {
         else state.improve.delete(NONE_OPTION);
         state.improve.add(x);
       }
-      chips.querySelectorAll('.chip').forEach(el => el.classList.toggle('on', state.improve.has(el.textContent)));
+      chips.querySelectorAll('.chip').forEach(el => el.classList.toggle('on', state.improve.has(el.dataset.v)));
       clearMissing('qImprove');
     };
     chips.appendChild(c);
@@ -325,10 +408,10 @@ function renderForm(info) {
   pills.innerHTML = '';
   REVISIT.forEach(x => {
     const p = document.createElement('button');
-    p.type = 'button'; p.className = 'pill'; p.textContent = x;
+    p.type = 'button'; p.className = 'pill'; p.dataset.v = x; p.textContent = optLabel(x);
     p.onclick = () => {
       state.revisit = x;
-      [...pills.children].forEach(c => c.classList.toggle('on', c.textContent === x));
+      [...pills.children].forEach(c => c.classList.toggle('on', c.dataset.v === x));
       clearMissing('qRevisit');
     };
     pills.appendChild(p);
@@ -345,22 +428,22 @@ async function setOverall(s, save) {
   state.overall = s;
   document.querySelectorAll('.face').forEach(f => f.classList.toggle('on', +f.dataset.s === s));
   clearMissing('qOverall');
-  document.getElementById('improveTitle').textContent = s <= 3 ? 'ขออภัยในความไม่สะดวก เราควรปรับปรุงเรื่องใด' : 'เรื่องที่ควรปรับปรุง';
+  document.getElementById('improveTitle').textContent = s <= 3 ? T.qImproveLow : T.qImprove;
   if (!save) return;
   const note = document.getElementById('savedNote');
   const my = ++scoreSeq;
   note.style.color = 'var(--muted)';
-  note.textContent = 'กำลังบันทึก…';
+  note.textContent = T.saving;
   try {
     const r = await api('score', { token: state.token, score: s, liffUserId: state.liffUserId });
     if (my !== scoreSeq) return;
     if (r.completed) return showDone(true);
     note.style.color = r.ok ? 'var(--success)' : 'var(--danger)';
-    note.textContent = r.ok ? '✓ บันทึกคะแนนแล้ว · กรุณาตอบข้ออื่นให้ครบแล้วกดส่ง' : 'บันทึกไม่สำเร็จ กรุณาแตะอีกครั้ง';
+    note.textContent = r.ok ? T.saved : T.saveFail;
   } catch (e) {
     if (my !== scoreSeq) return;
     note.style.color = 'var(--danger)';
-    note.textContent = 'บันทึกไม่สำเร็จ กรุณาแตะอีกครั้ง';
+    note.textContent = T.saveFail;
   }
 }
 
@@ -384,12 +467,12 @@ async function submit() {
   const miss = findMissing();
   if (miss.length) {
     miss.forEach(id => document.getElementById(id).classList.add('missing'));
-    errS.textContent = 'กรุณาตอบให้ครบทุกข้อที่มีเครื่องหมาย * (ยังขาด ' + miss.length + ' ข้อ)';
+    errS.textContent = T.missing(miss.length);
     document.getElementById(miss[0]).scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
   const btn = document.getElementById('btnSubmit');
-  btn.disabled = true; btn.textContent = 'กำลังส่ง…';
+  btn.disabled = true; btn.textContent = T.sending;
   try {
     const r = await api('complete', {
       token: state.token,
@@ -406,21 +489,28 @@ async function submit() {
     if (r.ok) return showDone(false);
     if (r.error === 'already_completed') return showDone(true);
     if (r.error === 'expired' || r.error === 'not_found') return showError(r.error);
-    errS.textContent = r.error === 'incomplete'
-      ? 'ระบบยังไม่ได้รับคำตอบข้อ: ' + ((r.missing || []).join(', ') || 'บางข้อ') + ' — กรุณาตรวจสอบแล้วกดส่งอีกครั้ง'
-      : 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
+    if (r.error === 'incomplete') {
+      const list = (r.missing || []).map(x => LANG === 'en' ? (MISSING_EN[x] || x) : x).join(', ');
+      errS.textContent = T.serverMissing(list || '-');
+    } else errS.textContent = T.sendFail;
   } catch (e) {
-    errS.textContent = 'เชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่';
+    errS.textContent = T.netFail;
   }
-  btn.disabled = false; btn.textContent = 'ส่งแบบประเมิน';
+  btn.disabled = false; btn.textContent = T.submit;
 }
 
 /* ===== เริ่มทำงาน ===== */
 async function main() {
+  setLang(params0.get('lang') === 'en' ? 'en' : 'th');
   try {
     if (DEMO) {
       state.token = 'demo';
-      renderForm({ type: params0.get('type') === 'MED' ? 'MED' : 'NO_MED', doctor: 'พญ.ตัวอย่าง ใจดี', serviceDate: '04/12/2569' });
+      const en = LANG === 'en';
+      renderForm({
+        type: params0.get('type') === 'MED' ? 'MED' : 'NO_MED',
+        doctor: en ? 'Dr. Example Jaidee' : 'พญ.ตัวอย่าง ใจดี',
+        serviceDate: en ? '04/12/2026' : '04/12/2569'
+      });
       const s = parseInt(params0.get('s'), 10);
       if (s >= 1 && s <= 5) setOverall(s, true);
       return;
@@ -430,6 +520,9 @@ async function main() {
     await liff.init({ liffId: LIFF_ID });
     if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
 
+    // ระหว่างโหลด ใช้ภาษาของแอป LINE ไปก่อน แล้วค่อยเปลี่ยนตามที่ระบบกำหนดไว้
+    try { if (String(liff.getLanguage() || '').toLowerCase().indexOf('en') === 0) setLang('en'); } catch (e) {}
+
     const p = new URLSearchParams(location.search); // อ่านหลัง init (LIFF แปลง liff.state แล้ว)
     state.token = (p.get('t') || '').trim();
     const s = parseInt(p.get('s'), 10);
@@ -438,6 +531,7 @@ async function main() {
     try { const prof = await liff.getProfile(); state.liffUserId = prof.userId || ''; } catch (e) {}
 
     const info = await api('info', { token: state.token });
+    if (info.lang) setLang(info.lang);
     if (!info.ok) return showError(info.error, info.error);
     if (info.completed) return showDone(true);
 
